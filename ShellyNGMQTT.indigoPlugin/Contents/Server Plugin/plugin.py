@@ -22,6 +22,7 @@ from shelly.devices.ShellyPro1 import ShellyPro1
 from shelly.devices.ShellyPro1PM import ShellyPro1PM
 from shelly.devices.ShellyPro2 import ShellyPro2
 from shelly.devices.ShellyPro2PM import ShellyPro2PM
+from shelly.devices.ShellyPro3EM import ShellyPro3EM
 from shelly.devices.ShellyPro4PM import ShellyPro4PM
 
 shelly_model_classes = {
@@ -41,6 +42,7 @@ shelly_model_classes = {
     'shelly-pro-1-pm': ShellyPro1PM,
     'shelly-pro-2': ShellyPro2,
     'shelly-pro-2-pm': ShellyPro2PM,
+    'shelly-pro-3-em': ShellyPro3EM,
     'shelly-pro-4-pm': ShellyPro4PM,
 }
 

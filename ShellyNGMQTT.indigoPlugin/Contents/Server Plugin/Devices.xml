@@ -26,7 +26,7 @@
 					<Option value="shelly-pro-2">Shelly Pro 2</Option>
 					<Option value="shelly-pro-2-pm">Shelly Pro 2 PM</Option>
 					<Option value="shelly-pro-3">%%disabled:Shelly Pro 3 (Coming Soon!)%%</Option>
-					<Option value="shelly-pro-3-em">%%disabled:Shelly Pro 3 EM (Coming Soon!)%%</Option>
+					<Option value="shelly-pro-3-em">Shelly Pro 3 EM</Option>
 					<Option value="shelly-pro-4-pm">Shelly Pro 4 PM</Option>
 					<Option value="-1">%%separator%%</Option>
 					<Option value="shelly-blu-doorwindow">Shelly BLU Door/Window</Option>
@@ -773,6 +773,76 @@
 			<!-- BLE -->
 			<Template file="ConfigTemplates/ConfigureBLE.xml"/>
 
+		</ConfigUI>
+		<States>
+		</States>
+	</Device>
+
+		<Device type="sensor" id="shelly-pro-3-em">
+		<Name>Shelly Pro 3 EM</Name>
+		<ConfigUI>
+            <Field type="checkbox" id="SupportsStatusRequest" defaultValue="true" hidden="true" />
+            <Field type="checkbox" id="SupportsOnState" defaultValue="false" hidden="true" />
+            <Field type="checkbox" id="SupportsSensorValue" defaultValue="false" hidden="true" />
+
+			<Field id="settings-section" type="menu" defaultValue="indigo">
+				<Label>Configuration Section:</Label>
+				<List>
+					<Option value="indigo">Indigo</Option>
+					<Option value="-1">%%separator%%</Option>
+					<Option value="system">System</Option>
+					<Option value="ethernet">Ethernet</Option>
+					<Option value="wifi">WiFi</Option>
+					<Option value="ble">BLE</Option>
+				</List>
+			</Field>
+
+			<!-- Indigo -->
+
+			<Field id="indigo-sep" type="separator" visibleBindingId="settings-section" visibleBindingValue="indigo"/>
+
+			<Field id="broker-id" type="menu" visibleBindingId="settings-section" visibleBindingValue="indigo">
+				<Label>MQTT Broker:</Label>
+				<List class="self" filter="" method="get_broker_devices" dynamicReload="true"/>
+			</Field>
+
+			<Field id="address" type="textfield" visibleBindingId="settings-section" visibleBindingValue="indigo">
+				<Label>Base MQTT Topic:</Label>
+			</Field>
+
+			<Field id="message-type" type="textfield" visibleBindingId="settings-section" visibleBindingValue="indigo">
+				<Label>Message Type:</Label>
+			</Field>
+
+			<!-- System -->
+			<Template file="ConfigTemplates/ConfigureSystem.xml"/>
+
+			<!-- WiFi -->
+			<Template file="ConfigTemplates/ConfigureWifi.xml"/>
+
+			<!-- Ethernet -->
+			<Template file="ConfigTemplates/ConfigureEthernet.xml"/>
+
+			<!-- BLE -->
+			<Template file="ConfigTemplates/ConfigureBLE.xml"/>
+
+		</ConfigUI>
+		<States>
+		</States>
+	</Device>
+
+	<Device type="sensor" id="component-em">
+		<Name>Energy Meter Component</Name>
+		<ConfigUI>
+			<Field type="checkbox" id="SupportsStatusRequest" defaultValue="true" hidden="true" />
+			<Field type="checkbox" id="SupportsOnState" defaultValue="false" hidden="true" />
+			<Field type="checkbox" id="SupportsSensorValue" defaultValue="true" hidden="true" />
+			<Field type="checkbox" id="SupportsEnergyMeter" defaultValue="true" hidden="true" />
+			<Field type="checkbox" id="SupportsEnergyMeterCurPower" defaultValue="true" hidden="true" />
+
+			<Field id="name" type="textfield">
+				<Label>Name:</Label>
+			</Field>
 		</ConfigUI>
 		<States>
 		</States>
